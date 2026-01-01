@@ -25,8 +25,12 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
       <div className="h-full px-4 md:px-6 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-white/20 flex items-center justify-center">
-            <span className="text-white text-lg md:text-xl font-black">🍗</span>
+          <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-white flex items-center justify-center overflow-hidden">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F97a6ece261124c9aac04f3eaf66b0fa3%2F4d29bdc24bba4326bb31713ae61c5fc5?format=webp&width=800"
+              alt="Chicken Master Logo"
+              className="w-full h-full object-contain p-1"
+            />
           </div>
           <div className="hidden xs:flex items-baseline gap-1">
             <span className="font-black text-lg md:text-xl text-secondary">CHICKEN</span>
