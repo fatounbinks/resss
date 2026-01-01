@@ -135,25 +135,39 @@ const mockProducts: Product[] = [
 ];
 
 // Boissons générées à partir de DRINKS_LIST avec images variées
-const drinkImages = [
-  "https://images.unsplash.com/photo-1522895552500-d426b58c4a90?w=500&h=500&fit=crop",
-  "https://images.unsplash.com/photo-1554163147-d9c4b8db3d25?w=500&h=500&fit=crop",
-  "https://images.unsplash.com/photo-1495474472645-4c60eb265732?w=500&h=500&fit=crop",
-  "https://images.unsplash.com/photo-1578262996442-48f60103fc96?w=500&h=500&fit=crop",
-  "https://images.unsplash.com/photo-1584182540341-a8594dc3ee6f?w=500&h=500&fit=crop",
-  "https://images.unsplash.com/photo-1578262996442-48f60103fc96?w=500&h=500&fit=crop",
-];
+const drinkImages: Record<string, string> = {
+  "coca-cola": "https://images.unsplash.com/photo-1554866585-c4db0b2feeb0?w=500&h=500&fit=crop",
+  "fanta-orange": "https://images.unsplash.com/photo-1608889335941-33ac46e46519?w=500&h=500&fit=crop",
+  "sprite": "https://images.unsplash.com/photo-1623022227313-c5c5ff70a47f?w=500&h=500&fit=crop",
+  "water": "https://images.unsplash.com/photo-1584181481395-e51c453e31fe?w=500&h=500&fit=crop",
+  "juice": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&h=500&fit=crop",
+  "smoothie": "https://images.unsplash.com/photo-1595521624512-258cb6284fa5?w=500&h=500&fit=crop",
+  "bouye": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&h=500&fit=crop",
+  "ginger": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&h=500&fit=crop",
+};
 
-const MOCK_DRINKS = DRINKS_LIST.map((drink, idx) => ({
-  id: `drink-${drink.id}`,
-  name: drink.name,
-  description: `Boisson ${drink.name.toLowerCase()}`,
-  price: 500,
-  image_url: drinkImages[idx % drinkImages.length],
-  category: "drinks" as const,
-  is_featured: false,
-  is_top_product: false,
-}));
+const MOCK_DRINKS = DRINKS_LIST.map((drink, idx) => {
+  const drinkKey = drink.name.toLowerCase().replace(" ", "-");
+  const defaultDrinkImages = [
+    "https://images.unsplash.com/photo-1554866585-c4db0b2feeb0?w=500&h=500&fit=crop",
+    "https://images.unsplash.com/photo-1608889335941-33ac46e45519?w=500&h=500&fit=crop",
+    "https://images.unsplash.com/photo-1623022227313-c5c5ff70a47f?w=500&h=500&fit=crop",
+    "https://images.unsplash.com/photo-1584181481395-e51c453e31fe?w=500&h=500&fit=crop",
+    "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&h=500&fit=crop",
+    "https://images.unsplash.com/photo-1595521624512-258cb6284fa5?w=500&h=500&fit=crop",
+  ];
+
+  return {
+    id: `drink-${drink.id}`,
+    name: drink.name,
+    description: `Boisson ${drink.name.toLowerCase()}`,
+    price: 500,
+    image_url: drinkImages[drinkKey] || defaultDrinkImages[idx % defaultDrinkImages.length],
+    category: "drinks" as const,
+    is_featured: false,
+    is_top_product: false,
+  };
+});
 
 const allProducts = [...mockProducts, ...MOCK_DRINKS];
 
