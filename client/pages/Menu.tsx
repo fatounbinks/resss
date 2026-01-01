@@ -134,13 +134,22 @@ const mockProducts: Product[] = [
   },
 ];
 
-// Boissons générées à partir de DRINKS_LIST
+// Boissons générées à partir de DRINKS_LIST avec images variées
+const drinkImages = [
+  "https://images.unsplash.com/photo-1522895552500-d426b58c4a90?w=500&h=500&fit=crop",
+  "https://images.unsplash.com/photo-1554163147-d9c4b8db3d25?w=500&h=500&fit=crop",
+  "https://images.unsplash.com/photo-1495474472645-4c60eb265732?w=500&h=500&fit=crop",
+  "https://images.unsplash.com/photo-1578262996442-48f60103fc96?w=500&h=500&fit=crop",
+  "https://images.unsplash.com/photo-1584182540341-a8594dc3ee6f?w=500&h=500&fit=crop",
+  "https://images.unsplash.com/photo-1578262996442-48f60103fc96?w=500&h=500&fit=crop",
+];
+
 const MOCK_DRINKS = DRINKS_LIST.map((drink, idx) => ({
   id: `drink-${drink.id}`,
   name: drink.name,
   description: `Boisson ${drink.name.toLowerCase()}`,
   price: 500,
-  image_url: `https://images.unsplash.com/photo-1554163147-d9c4b8db3d25?w=500&h=500&fit=crop`,
+  image_url: drinkImages[idx % drinkImages.length],
   category: "drinks" as const,
   is_featured: false,
   is_top_product: false,
