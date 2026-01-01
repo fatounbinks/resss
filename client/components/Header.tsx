@@ -89,7 +89,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                 >
                   <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center overflow-hidden">
                     <img
-                      src="https://cdn.builder.io/api/v1/image/assets%2F97a6ece261124c9aac04f3eaf66b0fa3%2F4d29bdc24bba4326bb31713ae61c5fc5?format=webp&width=800"
+                      src="https://cdn.builder.io/api/v1/image/assets%2F97a6ece261124c9aac04f3eaf66b0fa3%2F2571a8ce30254ce397cb734cfb48a4d0?format=webp&width=800"
                       alt="Chicken Master Logo"
                       className="w-full h-full object-contain p-1"
                     />
