@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { ShoppingCart, Menu, X } from "lucide-react";
+import { ShoppingCart, Menu } from "lucide-react";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
@@ -25,33 +25,24 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
       <div className="h-full px-4 md:px-6 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-white/20 flex items-center justify-center">
-            <span className="text-white text-lg md:text-xl font-black">🍗</span>
+          <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-transparent flex items-center justify-center overflow-hidden">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F97a6ece261124c9aac04f3eaf66b0fa3%2Fc2fb76e3d39a405491eb88c13ee9f6b1?format=webp&width=800"
+              alt="Chicken Master Logo"
+              className="w-full h-full object-contain"
+            />
           </div>
           <div className="hidden xs:flex items-baseline gap-1">
-            <span className="font-black text-lg md:text-xl text-secondary">CHICKEN</span>
-            <span className="font-black text-lg md:text-xl text-white">MASTER</span>
+            <span className="font-black text-lg md:text-xl text-secondary">
+              CHICKEN
+            </span>
+            <span className="font-black text-lg md:text-xl text-white">
+              MASTER
+            </span>
           </div>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`text-sm font-semibold transition-colors ${
-                isActive(item.path)
-                  ? "text-white"
-                  : "text-white/80 hover:text-white"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        {/* Cart and Mobile Menu */}
+        {/* Cart and Menu */}
         <div className="flex items-center gap-4">
           {/* Cart Icon */}
           <Link
@@ -66,29 +57,34 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
             )}
           </Link>
 
-          {/* Mobile Menu */}
+          {/* Menu Drawer (for all screen sizes) */}
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
-              <button className="md:hidden p-2 hover:bg-white/10 rounded-lg transition-colors">
+              <button className="p-2 hover:bg-white/10 rounded-lg transition-colors">
                 <Menu className="w-6 h-6 text-white" />
               </button>
             </SheetTrigger>
-            <SheetContent
-              side="left"
-              className="w-64 bg-chicken-navy p-0"
-            >
+            <SheetContent side="left" className="w-64 bg-chicken-navy p-0">
               <div className="p-6 flex flex-col gap-6">
                 <Link
                   to="/"
                   className="flex items-center gap-2"
                   onClick={() => setMenuOpen(false)}
                 >
-                  <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center">
-                    <span className="text-white text-lg font-black">🍗</span>
+                  <div className="w-8 h-8 rounded-lg bg-transparent flex items-center justify-center overflow-hidden">
+                    <img
+                      src="https://cdn.builder.io/api/v1/image/assets%2F97a6ece261124c9aac04f3eaf66b0fa3%2Fc2fb76e3d39a405491eb88c13ee9f6b1?format=webp&width=800"
+                      alt="Chicken Master Logo"
+                      className="w-full h-full object-contain"
+                    />
                   </div>
                   <div className="flex items-baseline gap-1">
-                    <span className="font-black text-lg text-secondary">CHICKEN</span>
-                    <span className="font-black text-lg text-white">MASTER</span>
+                    <span className="font-black text-lg text-secondary">
+                      CHICKEN
+                    </span>
+                    <span className="font-black text-lg text-white">
+                      MASTER
+                    </span>
                   </div>
                 </Link>
 
@@ -98,7 +94,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                       key={item.path}
                       to={item.path}
                       onClick={() => setMenuOpen(false)}
-                      className={`font-semibold transition-colors ${
+                      className={`text-base font-semibold transition-colors ${
                         isActive(item.path)
                           ? "text-secondary"
                           : "text-white/80 hover:text-white"

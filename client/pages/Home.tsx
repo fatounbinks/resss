@@ -170,8 +170,8 @@ export default function Home() {
               className="relative aspect-square flex items-center justify-center"
             >
               <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F19945f87741e40b398843fe8ba0a7879%2F3f1cb2a0ca1d436485c1cbe9e643728c?format=webp&width=800"
-                alt="Chicken Master Logo"
+                src="https://cdn.builder.io/api/v1/image/assets%2F97a6ece261124c9aac04f3eaf66b0fa3%2F3c263873ed8f48f0b2817ee4d3eca2b2?format=webp&width=800"
+                alt="Chicken Burger"
                 className="w-full h-full object-contain"
               />
             </motion.div>
@@ -283,12 +283,12 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-8 md:mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-              Top 5 produits
+              Top 3 produits
             </h2>
             <p className="text-muted-foreground">Nos best-sellers</p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
+          <div className="flex flex-wrap justify-center gap-4 md:gap-6 max-w-4xl mx-auto">
             {topProducts.map((product, idx) => (
               <motion.div
                 key={product.id}
@@ -296,6 +296,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.05 }}
                 viewport={{ once: true }}
+                className="w-full sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)]"
               >
                 <ProductCard
                   id={product.id}
@@ -315,6 +316,7 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: topProducts.length * 0.05 }}
               viewport={{ once: true }}
+              className="w-full sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)]"
             >
               <Link to="/menu">
                 <div className="bg-primary hover:bg-primary/90 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 h-full flex items-center justify-center p-6 text-center cursor-pointer hover:scale-105">
