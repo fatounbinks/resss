@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { ShoppingCart, Menu, X } from "lucide-react";
+import { ShoppingCart, Menu } from "lucide-react";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
@@ -25,11 +25,11 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
       <div className="h-full px-4 md:px-6 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-white flex items-center justify-center overflow-hidden">
+          <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-transparent flex items-center justify-center overflow-hidden">
             <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F97a6ece261124c9aac04f3eaf66b0fa3%2F2571a8ce30254ce397cb734cfb48a4d0?format=webp&width=800"
+              src="https://cdn.builder.io/api/v1/image/assets%2F97a6ece261124c9aac04f3eaf66b0fa3%2Fc2fb76e3d39a405491eb88c13ee9f6b1?format=webp&width=800"
               alt="Chicken Master Logo"
-              className="w-full h-full object-contain p-1"
+              className="w-full h-full object-contain"
             />
           </div>
           <div className="hidden xs:flex items-baseline gap-1">
@@ -38,24 +38,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
           </div>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`text-sm font-semibold transition-colors ${
-                isActive(item.path)
-                  ? "text-white"
-                  : "text-white/80 hover:text-white"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        {/* Cart and Mobile Menu */}
+        {/* Cart and Menu */}
         <div className="flex items-center gap-4">
           {/* Cart Icon */}
           <Link
@@ -70,10 +53,10 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
             )}
           </Link>
 
-          {/* Mobile Menu */}
+          {/* Menu Drawer (for all screen sizes) */}
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
-              <button className="md:hidden p-2 hover:bg-white/10 rounded-lg transition-colors">
+              <button className="p-2 hover:bg-white/10 rounded-lg transition-colors">
                 <Menu className="w-6 h-6 text-white" />
               </button>
             </SheetTrigger>
@@ -87,11 +70,11 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                   className="flex items-center gap-2"
                   onClick={() => setMenuOpen(false)}
                 >
-                  <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center overflow-hidden">
+                  <div className="w-8 h-8 rounded-lg bg-transparent flex items-center justify-center overflow-hidden">
                     <img
-                      src="https://cdn.builder.io/api/v1/image/assets%2F97a6ece261124c9aac04f3eaf66b0fa3%2F2571a8ce30254ce397cb734cfb48a4d0?format=webp&width=800"
+                      src="https://cdn.builder.io/api/v1/image/assets%2F97a6ece261124c9aac04f3eaf66b0fa3%2Fc2fb76e3d39a405491eb88c13ee9f6b1?format=webp&width=800"
                       alt="Chicken Master Logo"
-                      className="w-full h-full object-contain p-1"
+                      className="w-full h-full object-contain"
                     />
                   </div>
                   <div className="flex items-baseline gap-1">
@@ -106,7 +89,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                       key={item.path}
                       to={item.path}
                       onClick={() => setMenuOpen(false)}
-                      className={`font-semibold transition-colors ${
+                      className={`text-base font-semibold transition-colors ${
                         isActive(item.path)
                           ? "text-secondary"
                           : "text-white/80 hover:text-white"
