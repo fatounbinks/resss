@@ -77,7 +77,7 @@ const mockProducts: Product[] = [
     name: "Double Chicken",
     description: "Double portion de poulet, double fromage, sauce barbecue",
     price: 4500,
-    image_url: "https://images.unsplash.com/photo-1550547660-d9450f859450?w=500&h=500&fit=crop",
+    image_url: "https://images.unsplash.com/photo-1555939594-58d7cb561018?w=500&h=500&fit=crop",
     category: "burgers",
     is_featured: true,
     is_top_product: false,
