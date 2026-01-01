@@ -150,7 +150,7 @@ export default function AdminDashboardNew() {
   const [isLoading, setIsLoading] = useState(true);
   const [allOrders, setAllOrders] = useState<Order[]>([]);
   const [soundEnabled, setSoundEnabled] = useState(
-    localStorage.getItem("admin_sound_enabled") !== "false"
+    localStorage.getItem("admin_sound_enabled") !== "false",
   );
   const [activeTab, setActiveTab] = useState<TabType>("overview");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
@@ -237,7 +237,7 @@ export default function AdminDashboardNew() {
 
     try {
       const audio = new Audio(
-        "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA=="
+        "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==",
       );
       audio.play().catch(() => {
         // Silently ignore if sound fails
@@ -259,7 +259,7 @@ export default function AdminDashboardNew() {
     // Admin role: only show active orders
     if (session?.role === "admin") {
       filtered = filtered.filter(
-        (o) => !["delivered", "cancelled"].includes(o.status)
+        (o) => !["delivered", "cancelled"].includes(o.status),
       );
     }
 
@@ -284,7 +284,7 @@ export default function AdminDashboardNew() {
         (o) =>
           o.order_number.toLowerCase().includes(query) ||
           o.customer_name.toLowerCase().includes(query) ||
-          o.customer_phone.includes(query)
+          o.customer_phone.includes(query),
       );
     }
 
@@ -292,7 +292,7 @@ export default function AdminDashboardNew() {
     if (selectedPeriod === "today") {
       const today = new Date().toDateString();
       filtered = filtered.filter(
-        (o) => new Date(o.created_at).toDateString() === today
+        (o) => new Date(o.created_at).toDateString() === today,
       );
     } else if (selectedPeriod === "7days") {
       const weekAgo = new Date();
@@ -314,9 +314,17 @@ export default function AdminDashboardNew() {
 
     return filtered.sort(
       (a, b) =>
-        new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
     );
-  }, [allOrders, session?.role, selectedFilter, searchQuery, selectedPeriod, startDate, endDate]);
+  }, [
+    allOrders,
+    session?.role,
+    selectedFilter,
+    searchQuery,
+    selectedPeriod,
+    startDate,
+    endDate,
+  ]);
 
   // Calculate statistics
   const stats = useMemo(() => {
@@ -324,11 +332,11 @@ export default function AdminDashboardNew() {
     today.setHours(0, 0, 0, 0);
 
     const ordersToday = allOrders.filter(
-      (o) => new Date(o.created_at) >= today
+      (o) => new Date(o.created_at) >= today,
     );
 
     const activeOrders = allOrders.filter(
-      (o) => !["delivered", "cancelled"].includes(o.status)
+      (o) => !["delivered", "cancelled"].includes(o.status),
     );
 
     const revenue = ordersToday
@@ -342,7 +350,7 @@ export default function AdminDashboardNew() {
             const created = new Date(o.created_at).getTime();
             const now = new Date().getTime();
             return sum + (now - created) / 1000 / 60;
-          }, 0) / deliveredToday.length
+          }, 0) / deliveredToday.length,
         )
       : 0;
 
@@ -365,13 +373,16 @@ export default function AdminDashboardNew() {
       const dayOrders = allOrders.filter(
         (o) =>
           new Date(o.created_at).toDateString() === dateStr &&
-          o.status !== "cancelled"
+          o.status !== "cancelled",
       );
 
       const revenue = dayOrders.reduce((sum, o) => sum + o.total, 0);
 
       data.push({
-        date: date.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }),
+        date: date.toLocaleDateString("fr-FR", {
+          day: "2-digit",
+          month: "short",
+        }),
         revenue,
         orders: dayOrders.length,
       });
@@ -412,8 +423,7 @@ export default function AdminDashboardNew() {
             };
           }
           productSales[item.product_name].quantity += item.quantity;
-          productSales[item.product_name].revenue +=
-            item.price * item.quantity;
+          productSales[item.product_name].revenue += item.price * item.quantity;
         });
       });
 
@@ -445,8 +455,8 @@ export default function AdminDashboardNew() {
       if (response.ok) {
         setAllOrders((prev) =>
           prev.map((o) =>
-            o.id === orderId ? { ...o, status: newStatus as any } : o
-          )
+            o.id === orderId ? { ...o, status: newStatus as any } : o,
+          ),
         );
         setSelectedOrder(null);
         playNotificationSound();
@@ -600,13 +610,15 @@ export default function AdminDashboardNew() {
                             <p className="font-bold">#{order.order_number}</p>
                             <p className="text-sm text-muted-foreground">
                               {new Date(order.created_at).toLocaleTimeString(
-                                "fr-FR"
+                                "fr-FR",
                               )}
                             </p>
                           </div>
 
                           <div>
-                            <p className="font-semibold">{order.customer_name}</p>
+                            <p className="font-semibold">
+                              {order.customer_name}
+                            </p>
                             <p className="text-sm text-muted-foreground">
                               {order.customer_phone}
                             </p>
@@ -623,7 +635,9 @@ export default function AdminDashboardNew() {
                           </p>
 
                           <Badge className={STATUS_CONFIG[order.status].color}>
-                            <span className={STATUS_CONFIG[order.status].bgColor}>
+                            <span
+                              className={STATUS_CONFIG[order.status].bgColor}
+                            >
                               {STATUS_CONFIG[order.status].label}
                             </span>
                           </Badge>
@@ -660,7 +674,10 @@ export default function AdminDashboardNew() {
           </div>
         ) : (
           // MANAGER ROLE VIEW
-          <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as TabType)}>
+          <Tabs
+            value={activeTab}
+            onValueChange={(v) => setActiveTab(v as TabType)}
+          >
             <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="overview">📊 Vue d'ensemble</TabsTrigger>
               <TabsTrigger value="orders">📋 Commandes</TabsTrigger>
@@ -704,7 +721,9 @@ export default function AdminDashboardNew() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: idx * 0.1 }}
                   >
-                    <Card className={`bg-gradient-to-br ${stat.color} text-white`}>
+                    <Card
+                      className={`bg-gradient-to-br ${stat.color} text-white`}
+                    >
                       <CardContent className="p-6">
                         <p className="text-sm opacity-90 mb-2">{stat.icon}</p>
                         <p className="text-3xl font-bold mb-1">{stat.value}</p>
@@ -717,7 +736,9 @@ export default function AdminDashboardNew() {
 
               {/* Recent Orders */}
               <div>
-                <h3 className="text-xl font-bold mb-4">5 dernières commandes</h3>
+                <h3 className="text-xl font-bold mb-4">
+                  5 dernières commandes
+                </h3>
                 <div className="space-y-2">
                   {allOrders.slice(0, 5).map((order) => (
                     <Card
@@ -731,7 +752,7 @@ export default function AdminDashboardNew() {
                             <p className="font-bold">#{order.order_number}</p>
                             <p className="text-sm text-muted-foreground">
                               {new Date(order.created_at).toLocaleTimeString(
-                                "fr-FR"
+                                "fr-FR",
                               )}
                             </p>
                           </div>
@@ -740,7 +761,9 @@ export default function AdminDashboardNew() {
                             {order.total.toLocaleString()} F
                           </p>
                           <Badge className={STATUS_CONFIG[order.status].color}>
-                            <span className={STATUS_CONFIG[order.status].bgColor}>
+                            <span
+                              className={STATUS_CONFIG[order.status].bgColor}
+                            >
                               {STATUS_CONFIG[order.status].label}
                             </span>
                           </Badge>
@@ -768,7 +791,9 @@ export default function AdminDashboardNew() {
                   ].map((filter) => (
                     <Button
                       key={filter.id}
-                      variant={selectedFilter === filter.id ? "default" : "outline"}
+                      variant={
+                        selectedFilter === filter.id ? "default" : "outline"
+                      }
                       onClick={() => setSelectedFilter(filter.id)}
                     >
                       {filter.label}
@@ -783,10 +808,7 @@ export default function AdminDashboardNew() {
                   className="max-w-md"
                 />
 
-                <Button
-                  onClick={handleExportCSV}
-                  className="gap-2"
-                >
+                <Button onClick={handleExportCSV} className="gap-2">
                   <Download className="w-4 h-4" />
                   Export CSV
                 </Button>
@@ -812,7 +834,7 @@ export default function AdminDashboardNew() {
                               <p className="font-bold">#{order.order_number}</p>
                               <p className="text-sm text-muted-foreground">
                                 {new Date(order.created_at).toLocaleTimeString(
-                                  "fr-FR"
+                                  "fr-FR",
                                 )}
                               </p>
                             </div>
@@ -964,7 +986,11 @@ export default function AdminDashboardNew() {
                           {statusChartData.map((entry, index) => (
                             <Cell
                               key={`cell-${index}`}
-                              fill={statusColors[Object.keys(statusColors)[index % 7]] || "#999"}
+                              fill={
+                                statusColors[
+                                  Object.keys(statusColors)[index % 7]
+                                ] || "#999"
+                              }
                             />
                           ))}
                         </Pie>
@@ -982,10 +1008,19 @@ export default function AdminDashboardNew() {
                     <ResponsiveContainer width="100%" height={300}>
                       <BarChart data={topProductsData}>
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="name" angle={-45} textAnchor="end" height={80} />
+                        <XAxis
+                          dataKey="name"
+                          angle={-45}
+                          textAnchor="end"
+                          height={80}
+                        />
                         <YAxis />
                         <Tooltip />
-                        <Bar dataKey="quantity" fill="#E63946" name="Quantité" />
+                        <Bar
+                          dataKey="quantity"
+                          fill="#E63946"
+                          name="Quantité"
+                        />
                       </BarChart>
                     </ResponsiveContainer>
                   </CardContent>
@@ -1003,7 +1038,7 @@ export default function AdminDashboardNew() {
                   },
                   {
                     label: "CA Total",
-                    value: `${(allOrders.filter(o => o.status !== "cancelled").reduce((sum, o) => sum + o.total, 0) / 1000000).toFixed(1)}M F`,
+                    value: `${(allOrders.filter((o) => o.status !== "cancelled").reduce((sum, o) => sum + o.total, 0) / 1000000).toFixed(1)}M F`,
                     icon: "💰",
                     color: "from-green-500 to-green-600",
                   },
@@ -1070,7 +1105,10 @@ export default function AdminDashboardNew() {
                       type="number"
                       value={productForm.price}
                       onChange={(e) =>
-                        setProductForm({ ...productForm, price: e.target.value })
+                        setProductForm({
+                          ...productForm,
+                          price: e.target.value,
+                        })
                       }
                     />
                     <select
@@ -1231,9 +1269,7 @@ export default function AdminDashboardNew() {
                       <p>
                         <span className="text-muted-foreground">Statut :</span>{" "}
                         <Badge
-                          className={
-                            STATUS_CONFIG[selectedOrder.status].color
-                          }
+                          className={STATUS_CONFIG[selectedOrder.status].color}
                         >
                           <span
                             className={
@@ -1253,7 +1289,7 @@ export default function AdminDashboardNew() {
                       <p>
                         <span className="text-muted-foreground">Date :</span>{" "}
                         {new Date(selectedOrder.created_at).toLocaleString(
-                          "fr-FR"
+                          "fr-FR",
                         )}
                       </p>
                     </div>
@@ -1266,7 +1302,9 @@ export default function AdminDashboardNew() {
                       <div className="space-y-2 text-sm bg-blue-50 p-3 rounded-lg">
                         {selectedOrder.delivery_zone && (
                           <p>
-                            <span className="text-muted-foreground">Zone :</span>{" "}
+                            <span className="text-muted-foreground">
+                              Zone :
+                            </span>{" "}
                             {selectedOrder.delivery_zone}
                           </p>
                         )}
@@ -1354,8 +1392,7 @@ export default function AdminDashboardNew() {
                       selectedOrder.status !== "cancelled" && (
                         <Button
                           onClick={() => {
-                            const next =
-                              NEXT_STATUS_MAP[selectedOrder.status];
+                            const next = NEXT_STATUS_MAP[selectedOrder.status];
                             if (next)
                               handleStatusUpdate(selectedOrder.id, next);
                           }}

@@ -33,8 +33,12 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
             />
           </div>
           <div className="hidden xs:flex items-baseline gap-1">
-            <span className="font-black text-lg md:text-xl text-secondary">CHICKEN</span>
-            <span className="font-black text-lg md:text-xl text-white">MASTER</span>
+            <span className="font-black text-lg md:text-xl text-secondary">
+              CHICKEN
+            </span>
+            <span className="font-black text-lg md:text-xl text-white">
+              MASTER
+            </span>
           </div>
         </Link>
 
@@ -60,10 +64,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                 <Menu className="w-6 h-6 text-white" />
               </button>
             </SheetTrigger>
-            <SheetContent
-              side="left"
-              className="w-64 bg-chicken-navy p-0"
-            >
+            <SheetContent side="left" className="w-64 bg-chicken-navy p-0">
               <div className="p-6 flex flex-col gap-6">
                 <Link
                   to="/"
@@ -78,8 +79,12 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
                     />
                   </div>
                   <div className="flex items-baseline gap-1">
-                    <span className="font-black text-lg text-secondary">CHICKEN</span>
-                    <span className="font-black text-lg text-white">MASTER</span>
+                    <span className="font-black text-lg text-secondary">
+                      CHICKEN
+                    </span>
+                    <span className="font-black text-lg text-white">
+                      MASTER
+                    </span>
                   </div>
                 </Link>
 
