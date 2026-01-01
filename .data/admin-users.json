@@ -1,0 +1,20 @@
+[
+  {
+    "id": "manager-001",
+    "email": "manager@chickenmaster.com",
+    "password": "Manager2026!",
+    "name": "Chef Manager",
+    "role": "manager",
+    "is_active": true,
+    "created_at": "2026-01-01T19:57:55.349Z"
+  },
+  {
+    "id": "admin-001",
+    "email": "admin@chickenmaster.com",
+    "password": "Admin2026!",
+    "name": "Employé Admin",
+    "role": "admin",
+    "is_active": true,
+    "created_at": "2026-01-01T19:57:55.349Z"
+  }
+]
