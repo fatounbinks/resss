@@ -170,9 +170,9 @@ export default function Home() {
               className="relative aspect-square flex items-center justify-center"
             >
               <img
-                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=600&fit=crop"
+                src="https://cdn.builder.io/api/v1/image/assets%2F97a6ece261124c9aac04f3eaf66b0fa3%2F3c263873ed8f48f0b2817ee4d3eca2b2?format=webp&width=800"
                 alt="Chicken Burger"
-                className="w-full h-full object-cover rounded-2xl shadow-2xl"
+                className="w-full h-full object-contain"
               />
             </motion.div>
 
