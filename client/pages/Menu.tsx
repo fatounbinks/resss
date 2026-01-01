@@ -127,7 +127,7 @@ const mockProducts: Product[] = [
     name: "Frites Sauce",
     description: "Frites accompagnées de 3 sauces au choix",
     price: 1500,
-    image_url: "https://images.unsplash.com/photo-1585238341710-4b7e5778c9ad?w=500&h=500&fit=crop",
+    image_url: "https://images.unsplash.com/photo-1630431341973-02e1bb7a6408?w=500&h=500&fit=crop",
     category: "snacks",
     is_featured: true,
     is_top_product: false,
